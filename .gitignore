@@ -1,0 +1,11 @@
+# 下载的教材与下载中的临时文件
+教材下载/
+*.part
+
+# 本地测试产物
+_smoke/
+_实测/
+
+# Node
+node_modules/
+npm-debug.log*
