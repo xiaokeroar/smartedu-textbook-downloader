@@ -12,7 +12,7 @@ import path from 'node:path';
 import readline from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.0.1';
 
 /** 默认保存到当前用户的标准下载目录。测试可传入 homeDir，避免写入真实用户目录。 */
 export function getDefaultOutDir(homeDir = os.homedir()) {

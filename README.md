@@ -6,8 +6,8 @@
 
 | 平台 | 入口 | 依赖 | 版本 |
 | --- | --- | --- | --- |
-| Linux（命令行） | `./textbook-downloader.sh`（兼容别名 `./textbook-downloader`） | POSIX `sh` + `curl` + `awk` | v1.3.0 |
-| Windows（也支持 macOS/Linux 命令行） | 双击 `教材下载器.cmd`，或 `node textbook-downloader.mjs` | Node.js 18.17 或更高版本 | v1.3.0 |
+| Linux（命令行） | `./textbook-downloader.sh`（兼容别名 `./textbook-downloader`） | POSIX `sh` + `curl` + `awk` | v1.0.1 |
+| Windows（也支持 macOS/Linux 命令行） | 双击 `教材下载器.cmd`，或 `node textbook-downloader.mjs` | Node.js 18.17 或更高版本 | v1.0.1 |
 
 ## 功能（两版通用）
 
