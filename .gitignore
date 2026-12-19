@@ -5,7 +5,3 @@
 # 本地测试产物
 _smoke/
 _实测/
-
-# Node
-node_modules/
-npm-debug.log*
