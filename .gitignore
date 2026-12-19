@@ -1,4 +1,4 @@
-# 下载的教材与下载中的临时文件
+# 下载文件与临时文件
 教材下载/
 *.part
 
@@ -6,6 +6,6 @@
 _smoke/
 _实测/
 
-# Node
+# Node.js 依赖与日志
 node_modules/
 npm-debug.log*
