@@ -17,6 +17,7 @@ DIR=""
 OUTPUT=""
 MIRROR=""
 INPUT_COUNT=0
+INTERACTIVE=0
 TMP_DIR=""
 CURRENT_PART=""
 LAST_ERROR=""
@@ -912,6 +913,7 @@ main() {
 
   answer=""
   if [ "$INPUT_COUNT" -eq 0 ]; then
+    INTERACTIVE=1
     printf '\n教材下载器 v%s · 国家中小学智慧教育平台电子教材\n' "$VERSION"
     printf '请粘贴教材页面的链接或 contentId，然后按回车。\n\n'
     printf '链接 > '
@@ -1000,5 +1002,10 @@ main() {
 
 if [ "${TEXTBOOK_DOWNLOADER_NO_MAIN:-0}" != "1" ]; then
   main "$@"
-  exit $?
+  status=$?
+  if [ "${INTERACTIVE:-0}" -eq 1 ] && [ -t 0 ] && [ -t 1 ]; then
+    printf '\n按回车键退出...'
+    IFS= read -r _ || true
+  fi
+  exit "$status"
 fi

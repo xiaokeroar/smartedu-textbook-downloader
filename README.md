@@ -122,6 +122,7 @@ sh smartedu-textbook-downloader-linux-v1.0.1.sh "<教材链接或 contentId>"
 
 3. 也可以使用仓库源码：进入 `linux` 目录，赋予执行权限后运行 `./textbook-downloader.sh`。
 4. 不带参数运行脚本可进入交互模式，粘贴教材链接或 `contentId` 后按回车。
+5. 从文件管理器双击或在终端交互运行时，处理结束后会显示“按回车键退出...”，按回车后再关闭窗口；通过命令行参数或管道输入时不会暂停。
 
 默认保存目录为 `~/Downloads`，不存在时自动创建。需要保存到其他位置时使用 `--dir`。
 

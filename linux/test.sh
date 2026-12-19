@@ -307,6 +307,7 @@ run_cli_noinput() {
 t_exists "shell script exists" "$BASE/textbook-downloader.sh"
 if [ -x "$BASE/textbook-downloader.sh" ]; then t_pass "shell script is executable"; else t_fail "shell script is executable"; fi
 if [ -x "$BASE/textbook-downloader" ]; then t_pass "command alias is executable"; else t_fail "command alias is executable"; fi
+if cmp -s "$BASE/textbook-downloader.sh" "$BASE/textbook-downloader"; then t_pass "command alias matches shell script"; else t_fail "command alias matches shell script"; fi
 if sh -n "$BASE/textbook-downloader.sh"; then t_pass "sh -n passes"; else t_fail "sh -n passes"; fi
 
 # CLI：版本 / 帮助 / 参数错误
