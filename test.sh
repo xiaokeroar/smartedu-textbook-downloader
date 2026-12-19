@@ -312,7 +312,7 @@ if sh -n "$BASE/textbook-downloader.sh"; then t_pass "sh -n passes"; else t_fail
 # CLI：版本 / 帮助 / 参数错误
 run_cli --version
 t_eq "version exit" "$CLI_STATUS" "0"
-t_eq "version text" "$CLI_OUTPUT" "教材下载器 v1.2.0"
+t_eq "version text" "$CLI_OUTPUT" "教材下载器 v1.3.0"
 
 run_cli --help
 t_eq "help exit" "$CLI_STATUS" "0"
@@ -488,10 +488,10 @@ t_exists "multi file" "$WORK/t-multi/测试 教材.pdf"
 # CLI：通过无扩展名别名和直接执行
 alias_out=$(env PATH="$WORK/bin:$PATH" FAKE_META="$WORK/meta.json" FAKE_PDF="$WORK/fake.pdf" \
   "$BASE/textbook-downloader" --version 2>&1)
-t_eq "alias version" "$alias_out" "教材下载器 v1.2.0"
+t_eq "alias version" "$alias_out" "教材下载器 v1.3.0"
 direct_out=$(env PATH="$WORK/bin:$PATH" FAKE_META="$WORK/meta.json" FAKE_PDF="$WORK/fake.pdf" \
   "$BASE/textbook-downloader.sh" --version 2>&1)
-t_eq "direct exec version" "$direct_out" "教材下载器 v1.2.0"
+t_eq "direct exec version" "$direct_out" "教材下载器 v1.3.0"
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 if [ "$FAIL" -gt 0 ]; then
