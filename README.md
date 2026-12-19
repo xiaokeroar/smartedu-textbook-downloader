@@ -55,7 +55,7 @@
 
 ### 快速开始
 
-1. 在本仓库的 Releases 页面下载最新源码包并解压。
+1. 在 Releases 页面下载 Windows 版压缩包并解压。
 2. 进入 `windows` 目录。
 3. 确认命令行可执行 `node --version`，输出版本不低于 `v18.17.0`。
 4. 双击 `教材下载器.cmd`，或直接运行 `node textbook-downloader.mjs`。
@@ -112,17 +112,16 @@ node test.mjs
 
 ### 快速开始
 
-1. 下载本仓库源码或解压 Release 源码包。
-2. 进入 `linux` 目录。
-3. 运行命令行脚本：
+1. 从 Releases 页面下载 Linux 单文件脚本 `smartedu-textbook-downloader-linux-v1.0.1.sh`。
+2. 无需解压，直接运行：
 
 ```sh
-chmod +x textbook-downloader.sh textbook-downloader test.sh
-./textbook-downloader.sh --help
-./textbook-downloader.sh "<教材链接或 contentId>"
+sh smartedu-textbook-downloader-linux-v1.0.1.sh --help
+sh smartedu-textbook-downloader-linux-v1.0.1.sh "<教材链接或 contentId>"
 ```
 
-4. 也可以不带参数运行 `./textbook-downloader.sh` 进入交互模式，粘贴教材链接或 `contentId` 后按回车。
+3. 也可以使用仓库源码：进入 `linux` 目录，赋予执行权限后运行 `./textbook-downloader.sh`。
+4. 不带参数运行脚本可进入交互模式，粘贴教材链接或 `contentId` 后按回车。
 
 默认保存目录为 `~/Downloads`，不存在时自动创建。需要保存到其他位置时使用 `--dir`。
 
