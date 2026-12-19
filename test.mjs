@@ -9,6 +9,7 @@ import {
   buildDownloadCandidates,
   extractContentId,
   formatBytes,
+  getDefaultOutDir,
   main,
   parseArgs,
   pickSourceItem,
@@ -21,6 +22,12 @@ const ID = '81264e9e-22bc-4289-8389-13b40433b5ba';
 
 test('VERSION 是语义化版本号', () => {
   assert.match(VERSION, /^\d+\.\d+\.\d+$/);
+});
+
+test('getDefaultOutDir 默认指向当前用户的 Downloads 文件夹', () => {
+  const home = path.join(os.tmpdir(), 'smartedu-home-sample');
+  assert.equal(getDefaultOutDir(home), path.join(home, 'Downloads'));
+  assert.equal(getDefaultOutDir(), path.join(os.homedir(), 'Downloads'));
 });
 
 test('extractContentId 支持完整链接、contentId 参数、裸 UUID 和零宽字符', () => {
@@ -201,13 +208,15 @@ test('main 能下载、自动切换镜像，并在第二次运行时跳过', asy
       stdout,
       stderr,
       cwd: tmpDir,
+      homeDir: tmpDir,
     });
     assert.equal(code, 0, err);
     assert.equal(err, '');
     assert.match(out, /节点不可用：HTTP 500，自动切换下一个节点/);
     assert.match(out, /下载完成/);
-    const target = path.join(tmpDir, '教材下载', '测试 教材.pdf');
+    const target = path.join(tmpDir, 'Downloads', '测试 教材.pdf');
     assert.ok(existsSync(target));
+    assert.ok(!existsSync(path.join(tmpDir, '教材下载')), '默认不应再保存到旧的「教材下载」文件夹');
     assert.deepEqual(readFileSync(target), pdf);
     assert.ok(calls.includes('https://r2-ndr.ykt.cbern.com.cn/edu_product/book.pdf'));
     assert.ok(!calls.some((url) => url.includes('-private')));
@@ -219,6 +228,7 @@ test('main 能下载、自动切换镜像，并在第二次运行时跳过', asy
       stdout,
       stderr,
       cwd: tmpDir,
+      homeDir: tmpDir,
     });
     assert.equal(secondCode, 0, err);
     assert.match(out, /已存在且大小一致，跳过/);
@@ -235,6 +245,19 @@ test('main 能下载、自动切换镜像，并在第二次运行时跳过', asy
     const customTarget = path.join(tmpDir, '自定义名称.pdf');
     assert.ok(existsSync(customTarget));
     assert.deepEqual(readFileSync(customTarget), pdf);
+
+    // 只给 --output 时，相对文件名也放进默认下载目录。
+    const fourthCode = await main([ID, '--output', '仅指定文件名'], {
+      fetchImpl: fakeFetch,
+      stdout,
+      stderr,
+      cwd: os.tmpdir(),
+      homeDir: tmpDir,
+    });
+    assert.equal(fourthCode, 0, err);
+    const outputOnlyTarget = path.join(tmpDir, 'Downloads', '仅指定文件名.pdf');
+    assert.ok(existsSync(outputOnlyTarget));
+    assert.deepEqual(readFileSync(outputOnlyTarget), pdf);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -7,12 +7,17 @@
  */
 
 import { promises as fsp, existsSync, statSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '1.0.0';
-export const DEFAULT_OUT_DIR = '教材下载';
+export const VERSION = '1.0.1';
+
+/** 默认保存到当前用户的标准下载目录。测试可传入 homeDir，避免写入真实用户目录。 */
+export function getDefaultOutDir(homeDir = os.homedir()) {
+  return path.join(homeDir, 'Downloads');
+}
 
 const METADATA_HOSTS = ['s-file-1', 's-file-2', 's-file-3'];
 const METADATA_TIMEOUT_MS = 20_000;
@@ -559,8 +564,8 @@ export const HELP = `教材下载器 v${VERSION}
   node textbook-downloader.mjs              不带参数时进入交互模式
 
 选项：
-  -d, --dir <目录>      保存到指定目录（默认：./${DEFAULT_OUT_DIR}）
-  -o, --output <文件名> 指定单本教材的保存文件名（可省略 .pdf 后缀；可与 --dir 同用）
+  -d, --dir <目录>      保存到指定目录（默认：当前用户的「下载」文件夹）
+  -o, --output <文件名> 指定单本教材的保存文件名（可省略 .pdf 后缀；相对默认或指定目录）
   -f, --force           已存在时重新下载并覆盖
   -i, --info            只显示教材信息，不下载
       --mirror <1-3>    优先使用的 CDN 节点（失败时仍会自动切换）
@@ -574,7 +579,7 @@ export const HELP = `教材下载器 v${VERSION}
   node textbook-downloader.mjs <链接> -d "D:\\电子课本"
   node textbook-downloader.mjs <链接> -o "八年级上册数学.pdf" --force
 
-也可以直接双击工作区根目录的「教材下载器.cmd」，粘贴链接后回车。
+也可以直接双击「教材下载器.cmd」，粘贴链接后回车。
 `;
 
 export function parseArgs(argv) {
@@ -774,12 +779,11 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
     return 2;
   }
 
-  const outDir = path.resolve(cwd, options.dir || DEFAULT_OUT_DIR);
+  const outDir = options.dir ? path.resolve(cwd, options.dir) : getDefaultOutDir(deps.homeDir);
   let explicitOut = null;
   if (options.output) {
-    // --output 与 --dir 同用时，相对文件名放进 --dir 指定的目录；
-    // 只给 --output 时相对当前目录；绝对路径则按原样使用。
-    explicitOut = path.resolve(options.dir ? outDir : cwd, options.output);
+    // 相对文件名放进保存目录（--dir，或默认的系统下载目录）；绝对路径则按原样使用。
+    explicitOut = path.resolve(outDir, options.output);
     if (!/\.pdf$/i.test(explicitOut)) explicitOut += '.pdf';
   }
 

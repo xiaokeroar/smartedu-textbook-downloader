@@ -1,6 +1,6 @@
 {
   "name": "smartedu-textbook-downloader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "国家中小学智慧教育平台电子教材下载器（零依赖）",
   "type": "module",
