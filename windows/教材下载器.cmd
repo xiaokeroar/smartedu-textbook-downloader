@@ -14,9 +14,8 @@ if errorlevel 1 (
   exit /b 1
 )
 
-rem The local layout nests the script in textbook-downloader\; the release zip is flat.
-set "DOWNLOADER_SCRIPT=textbook-downloader\textbook-downloader.mjs"
-if not exist "%DOWNLOADER_SCRIPT%" set "DOWNLOADER_SCRIPT=textbook-downloader.mjs"
+rem The downloader script is in the same directory as this launcher.
+set "DOWNLOADER_SCRIPT=textbook-downloader.mjs"
 if not exist "%DOWNLOADER_SCRIPT%" (
   echo.
   echo [ERROR] textbook-downloader.mjs was not found next to this launcher.

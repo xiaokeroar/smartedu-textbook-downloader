@@ -2,7 +2,7 @@
   "name": "smartedu-textbook-downloader",
   "version": "1.0.1",
   "private": true,
-  "description": "国家中小学智慧教育平台电子教材下载器（Windows Node.js + Linux 纯 shell 双版本）",
+  "description": "国家中小学智慧教育平台电子教材下载工具 Windows 版",
   "type": "module",
   "bin": {
     "smartedu-textbook-downloader": "./textbook-downloader.mjs"
